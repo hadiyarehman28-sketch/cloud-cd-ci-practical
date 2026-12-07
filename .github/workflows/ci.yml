@@ -1,37 +1,29 @@
 
-name: HTML Website Workflow
+name: University Website CI
 
 on:
   push:
-    branches:
-      - main
-
-  pull_request:
-    branches:
-      - main
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
-  html-check:
+  test-website:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Get Website Code
         uses: actions/checkout@v4
 
-      - name: Check HTML file
+      - name: Check Website File
         run: |
-          echo "Checking HTML Website..."
-          ls -la
           test -f index.html
+          echo "Website file found"
 
-      - name: Validate HTML file
+      - name: Test HTML Content
         run: |
-          if grep -q "<html>" index.html; then
-            echo "HTML file found successfully!"
-          else
-            echo "HTML file is missing HTML tag!"
-            exit 1
-          fi
+          grep -qi "<html" index.html
+          grep -qi "University Portal" index.html
+          echo "Website test passed"
 
-      - name: Workflow completed
-        run: echo "HTML Website Check Completed!"
+      - name: Complete Workflow
+        run: echo "CI pipeline completed successfully"
