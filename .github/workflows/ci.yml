@@ -1,1 +1,37 @@
 
+name: HTML Website Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  html-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML file
+        run: |
+          echo "Checking HTML Website..."
+          ls -la
+          test -f index.html
+
+      - name: Validate HTML file
+        run: |
+          if grep -q "<html>" index.html; then
+            echo "HTML file found successfully!"
+          else
+            echo "HTML file is missing HTML tag!"
+            exit 1
+          fi
+
+      - name: Workflow completed
+        run: echo "HTML Website Check Completed!"
